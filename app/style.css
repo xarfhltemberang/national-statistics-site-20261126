@@ -30,6 +30,24 @@ body {
 
 a { color: var(--teal-dark); }
 
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 100;
+  border-radius: 0 0 9px 0;
+}
+.skip-link:focus { left: 0; }
+
+.nav-link, .button, .tabs button, .toggle button, .data-table th button { touch-action: manipulation; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 /* ---------- header ---------- */
 .site-head {
   background: var(--ink);
@@ -104,8 +122,8 @@ main { padding: 28px 0 40px; }
   margin: 0 0 8px;
 }
 
-h1 { font-size: 37px; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; }
-h2 { font-size: 21px; margin: 0 0 10px; }
+h1 { font-size: 37px; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; text-wrap: balance; }
+h2 { font-size: 21px; margin: 0 0 10px; text-wrap: balance; }
 h3 { font-size: 15px; margin: 0 0 4px; color: var(--muted); font-weight: 600; }
 
 .lede { font-size: 17.5px; color: #33484a; max-width: 720px; margin: 0 0 14px; }
@@ -151,7 +169,7 @@ h3 { font-size: 15px; margin: 0 0 4px; color: var(--muted); font-weight: 600; }
 }
 
 .kpi-line { margin: 2px 0 6px; }
-.kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--teal-dark); }
+.kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--teal-dark); font-variant-numeric: tabular-nums; }
 .kpi-suffix { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 3px; }
 .kpi-na { font-size: 18px; font-weight: 600; color: var(--muted); }
 .kpi-meta { margin: 0; font-size: 12.5px; color: var(--muted); }
